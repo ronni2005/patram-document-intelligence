@@ -8,7 +8,7 @@ Project setup
 - [x] Added PROJECT_MASTER.md.
 - [x] Added CLAUDE.md.
 - [x] Created project tracking files.
-- [ ] Verified Patram 1.5 inference feasibility.
+- [x] Verified Patram 1.5 inference feasibility.
 - [ ] Finalized system architecture.
 - [ ] Implemented baseline pipeline.
 - [ ] Conducted experiments.
@@ -16,13 +16,10 @@ Project setup
 - [ ] Prepared final submission.
 
 ## Current Task
-Set up project tracking and verify Patram 1.5 inference feasibility.
-
-## Next Task
-Inspect official model requirements and run a minimal inference test using free cloud compute.
+Baseline OCR evaluation done
 
 ## Blockers
 None identified yet.
 
 ## Last Updated
-December 23, 2026
+December 24, 2026
