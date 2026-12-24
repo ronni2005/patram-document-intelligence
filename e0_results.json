@@ -1,0 +1,73 @@
+{
+  "results": {
+    "case_insensitive": {
+      "WER": 0.014925373134328358,
+      "CER": 0.002886002886002886,
+      "word_S_D_I": [
+        1,
+        0,
+        1
+      ],
+      "char_S_D_I": [
+        2,
+        0,
+        0
+      ],
+      "ref_words": 134,
+      "pred_words": 135,
+      "ref_chars": 693,
+      "pred_chars": 693
+    },
+    "case_sensitive": {
+      "WER": 0.022388059701492536,
+      "CER": 0.010101010101010102,
+      "word_S_D_I": [
+        2,
+        0,
+        1
+      ],
+      "char_S_D_I": [
+        7,
+        0,
+        0
+      ],
+      "ref_words": 134,
+      "pred_words": 135,
+      "ref_chars": 693,
+      "pred_chars": 693
+    }
+  },
+  "normalized": {
+    "case_insensitive": {
+      "reference": "begone dull care! begone dull care! i prithee begone from me; begone dull care! thou and i can never agree. long while thou hast been tarrying here, and fain thou wouldst me kill; but i'faith, dull care, thou never shalt have thy will. too much care will make a young man gray; too much care will turn an old man to clay. my wife shall dance and i will sing, so merrily pass the day; for i hold it is the wisest thing, to drive dull care away. hence, dull care, i'll none of thy company; hence, dull care, thou art no pair for me. we'll hunt the wild boar through the wold, so merrily pass the day; and then at night, o'er a cheerful bowl, we'll drive dull care away. anonymous. (before 1649.)",
+      "prediction": "begone dull care! begone dull care! i prithee begone from me; begone dull care! thou and i can never agree. long while thou hast been tarrying here, and fain thou wouldst me kill; but if aith, dull care, thou never shalt have thy will. too much care will make a young man gray; too much care will turn an old man to clay. my wife shall dance and i will sing, so merrily pass the day; for i hold it is the wisest thing, to drive dull care away. hence, dull care, i'll none of thy company; hence, dull care, thou art no pair for me. we'll hunt the wild boar through the wold, so merrily pass the day; and then at night, o'er a cheerful bowl, we'll drive dull care away. anonymous. (before 1649.)"
+    },
+    "case_sensitive": {
+      "reference": "BEGONE DULL CARE! Begone dull care! I prithee begone from me; Begone dull care! Thou and I can never agree. Long while thou hast been tarrying here, And fain thou wouldst me kill; But i'faith, dull care, Thou never shalt have thy will. Too much care Will make a young man gray; Too much care Will turn an old man to clay. My wife shall dance and I will sing, So merrily pass the day; For I hold it is the wisest thing, To drive dull care away. Hence, dull care, I'll none of thy company; Hence, dull care, Thou art no pair for me. We'll hunt the wild boar through the wold, So merrily pass the day; And then at night, o'er a cheerful bowl, We'll drive dull care away. ANONYMOUS. (Before 1649.)",
+      "prediction": "BEGONE DULL CARE! BEGONE dull care! I prithee begone from me; Begone dull care! Thou and I can never agree. Long while thou hast been tarrying here, And fain thou wouldst me kill; But if aith, dull care, Thou never shalt have thy will. Too much care Will make a young man gray; Too much care Will turn an old man to clay. My wife shall dance and I will sing, So merrily pass the day; For I hold it is the wisest thing, To drive dull care away. Hence, dull care, I'll none of thy company; Hence, dull care, Thou art no pair for me. We'll hunt the wild boar through the wold, So merrily pass the day; And then at night, o'er a cheerful bowl, We'll drive dull care away. ANONYMOUS. (Before 1649.)"
+    }
+  },
+  "output_raw": "```markdown\n# BEGONE DULL CARE!\n\nBEGONE dull care!\nI prithee begone from me;\nBegone dull care!\nThou and I can never agree.\nLong while thou hast been tarrying here,\nAnd fain thou wouldst me kill;\nBut if aith, dull care,\nThou never shalt have thy will.\nToo much care\nWill make a young man gray;\nToo much care\nWill turn an old man to clay.\nMy wife shall dance and I will sing,\nSo merrily pass the day;\nFor I hold it is the wisest thing,\nTo drive dull care away.\n\nHence, dull care,\nI'll none of thy company;\nHence, dull care,\nThou art no pair for me.\nWe'll hunt the wild boar through the wold,\nSo merrily pass the day;\nAnd then at night, o'er a cheerful bowl,\nWe'll drive dull care away.\n\nANONYMOUS. (Before 1649.)\n```",
+  "pred_extracted": "BEGONE DULL CARE!\n\nBEGONE dull care!\nI prithee begone from me;\nBegone dull care!\nThou and I can never agree.\nLong while thou hast been tarrying here,\nAnd fain thou wouldst me kill;\nBut if aith, dull care,\nThou never shalt have thy will.\nToo much care\nWill make a young man gray;\nToo much care\nWill turn an old man to clay.\nMy wife shall dance and I will sing,\nSo merrily pass the day;\nFor I hold it is the wisest thing,\nTo drive dull care away.\n\nHence, dull care,\nI'll none of thy company;\nHence, dull care,\nThou art no pair for me.\nWe'll hunt the wild boar through the wold,\nSo merrily pass the day;\nAnd then at night, o'er a cheerful bowl,\nWe'll drive dull care away.\n\nANONYMOUS. (Before 1649.)",
+  "ground_truth": "BEGONE DULL CARE!\n\nBegone dull care!\nI prithee begone from me;\nBegone dull care!\nThou and I can never agree.\nLong while thou hast been tarrying here,\nAnd fain thou wouldst me kill;\nBut i'faith, dull care,\nThou never shalt have thy will.\nToo much care\nWill make a young man gray;\nToo much care\nWill turn an old man to clay.\nMy wife shall dance and I will sing,\nSo merrily pass the day;\nFor I hold it is the wisest thing,\nTo drive dull care away.\n\nHence, dull care,\nI'll none of thy company;\nHence, dull care,\nThou art no pair for me.\nWe'll hunt the wild boar through the wold,\nSo merrily pass the day;\nAnd then at night, o'er a cheerful bowl,\nWe'll drive dull care away.\n\nANONYMOUS. (Before 1649.)",
+  "removals": [
+    [
+      "code fence",
+      "```markdown",
+      ""
+    ],
+    [
+      "heading",
+      "# ",
+      ""
+    ],
+    [
+      "code fence",
+      "```",
+      ""
+    ]
+  ],
+  "output_sha256": "f8cf7321f699d56bda4394fc15288e305a049c8188955d2f898eeb8d186c8eb9",
+  "ground_truth_sha256": "f3aaba9102f6652da32cf45bdaa3cde2a3026391a4c5542cd8f9507d9daaebd4",
+  "jiwer": "4.0.0"
+}
