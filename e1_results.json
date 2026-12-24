@@ -1,0 +1,203 @@
+{
+  "experiment": "E1",
+  "annotator": "rico",
+  "input_sha256": {
+    "e0_results.json": "fe9899624f8a8e58fe37a19ee246bdf36417e764120a4f2ddb4e5f3835536bb1",
+    "gettyimages-2249915984-612x612.jpg": "651c7b34953d077f57c21bb669d20678caa030559f335c43271ed480eb3e1696",
+    "structure_ground_truth.json": "cdecc53377584aaa99e97d615131debfc592d25d86b35cd3e89990436a19547e"
+  },
+  "output_sha256": {
+    "e1_markdown.md": "44aef675e2f1af620dff3c530de9f6e0fc692f93994338d5fa43173f7b44e2e0",
+    "e1_html.html": "18521326bafff178e803f39b0a89fa3ea47fddd140547bb95d1439fd179fcbb8",
+    "e1_json.json": "90e5419030fbdf6602d8fe8f22c4441ecd15707cc34724f866c6db1d5419c118"
+  },
+  "file_bytes": {
+    "markdown": 1080,
+    "html": 1634,
+    "json": 1978
+  },
+  "equivalence": {
+    "markdown": {
+      "text_and_order_equal_source": true,
+      "schema_round_trip": true
+    },
+    "html": {
+      "text_and_order_equal_source": true,
+      "schema_round_trip": true
+    },
+    "json": {
+      "text_and_order_equal_source": true,
+      "schema_round_trip": true
+    }
+  },
+  "scores": {
+    "markdown": {
+      "headings_and_levels": {
+        "correct": 1,
+        "total": 1,
+        "score": 1.0
+      },
+      "hierarchy": {
+        "correct": 4,
+        "total": 4,
+        "score": 1.0
+      },
+      "reading_order": {
+        "matched_lines": 26,
+        "missing_ground_truth_lines": 0,
+        "extra_predicted_lines": 0,
+        "precision": {
+          "correct": 26,
+          "total": 26,
+          "score": 1.0
+        },
+        "recall": {
+          "correct": 26,
+          "total": 26,
+          "score": 1.0
+        }
+      },
+      "block_boundaries": {
+        "correct": 4,
+        "total": 4,
+        "score": 1.0
+      },
+      "predicted_extra_blocks": 0,
+      "tables": "N/A",
+      "pipeline_metadata_retained": {
+        "correct": 3,
+        "total": 3,
+        "score": 1.0
+      },
+      "retrieval_structural_readiness": {
+        "document_page_context_available": {
+          "correct": 3,
+          "total": 3,
+          "score": 1.0
+        },
+        "heading_context_when_applicable": {
+          "correct": 3,
+          "total": 3,
+          "score": 1.0
+        }
+      }
+    },
+    "html": {
+      "headings_and_levels": {
+        "correct": 1,
+        "total": 1,
+        "score": 1.0
+      },
+      "hierarchy": {
+        "correct": 4,
+        "total": 4,
+        "score": 1.0
+      },
+      "reading_order": {
+        "matched_lines": 26,
+        "missing_ground_truth_lines": 0,
+        "extra_predicted_lines": 0,
+        "precision": {
+          "correct": 26,
+          "total": 26,
+          "score": 1.0
+        },
+        "recall": {
+          "correct": 26,
+          "total": 26,
+          "score": 1.0
+        }
+      },
+      "block_boundaries": {
+        "correct": 4,
+        "total": 4,
+        "score": 1.0
+      },
+      "predicted_extra_blocks": 0,
+      "tables": "N/A",
+      "pipeline_metadata_retained": {
+        "correct": 3,
+        "total": 3,
+        "score": 1.0
+      },
+      "retrieval_structural_readiness": {
+        "document_page_context_available": {
+          "correct": 3,
+          "total": 3,
+          "score": 1.0
+        },
+        "heading_context_when_applicable": {
+          "correct": 3,
+          "total": 3,
+          "score": 1.0
+        }
+      }
+    },
+    "json": {
+      "headings_and_levels": {
+        "correct": 1,
+        "total": 1,
+        "score": 1.0
+      },
+      "hierarchy": {
+        "correct": 4,
+        "total": 4,
+        "score": 1.0
+      },
+      "reading_order": {
+        "matched_lines": 26,
+        "missing_ground_truth_lines": 0,
+        "extra_predicted_lines": 0,
+        "precision": {
+          "correct": 26,
+          "total": 26,
+          "score": 1.0
+        },
+        "recall": {
+          "correct": 26,
+          "total": 26,
+          "score": 1.0
+        }
+      },
+      "block_boundaries": {
+        "correct": 4,
+        "total": 4,
+        "score": 1.0
+      },
+      "predicted_extra_blocks": 0,
+      "tables": "N/A",
+      "pipeline_metadata_retained": {
+        "correct": 3,
+        "total": 3,
+        "score": 1.0
+      },
+      "retrieval_structural_readiness": {
+        "document_page_context_available": {
+          "correct": 3,
+          "total": 3,
+          "score": 1.0
+        },
+        "heading_context_when_applicable": {
+          "correct": 3,
+          "total": 3,
+          "score": 1.0
+        }
+      }
+    }
+  },
+  "provenance": {
+    "document_id": "pipeline",
+    "page_number": "pipeline",
+    "page_metadata": "pipeline",
+    "text": "patram_ocr",
+    "structure": "parsed_from_patram_markdown"
+  },
+  "limitations": [
+    "One short single-page poem; tables, multiple pages and deep hierarchy are untested.",
+    "All formats come from one parsed model, so equal structural scores are expected.",
+    "Retrieval readiness is structural only; no retrieval experiment was run.",
+    "document_page_context_available uses document-level metadata; it is not attached to each retrieval unit, so an extracted block would lose it.",
+    "Page number is assigned by the pipeline, not read from the page.",
+    "Image hash was not recorded in E0, so identity with the E0 image relies on the operator."
+  ]
+}
