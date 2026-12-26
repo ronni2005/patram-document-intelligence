@@ -370,3 +370,305 @@ Five of twenty-five pages have been compared against their source; the remaining
 Retrieval experiments comparing structured and flattened document representations, over these 25
 page outputs. The collapsed-header and flattened-chart limitations above are the ones most likely
 to shape that comparison.
+
+---
+
+## E2/E3: A/B/C retrieval and indexing
+
+**Status:** Pipeline complete, first measurement taken. Result is preliminary; see limitations.
+**Logged:** 2026-12-26
+**Implementation:** `docs/retrieval_abc.md`
+**Corpus:** the 25 PATRAM page outputs and the 5 source PDFs of `data/manifest.json`
+
+### Research question
+
+Does preserving document structure improve retrieval accuracy compared with conventional
+flattened-text RAG?
+
+### Hypothesis
+
+C (structure-aware chunking over PATRAM output) retrieves the correct page more often than B
+(flat chunking over the same output), and both beat A (flat chunking over PyMuPDF extraction).
+
+### Design
+
+| | Reader | Chunking | Isolates |
+|---|---|---|---|
+| A | PyMuPDF text layer | flat, 120 words, 30 overlap | conventional baseline |
+| B | PATRAM Markdown | the same flat chunker as A | A vs B = reader only |
+| C | PATRAM Markdown | structure-aware, 180-word budget, tables never split | B vs C = chunking only |
+
+**Controlled:** query set, tokeniser, BM25 (Okapi, k1=1.5, b=0.75), k=10, page-level relevance,
+and the PATRAM outputs themselves, which are byte-identical in B and C.
+**Changed:** the reader (A vs B) and the chunking strategy (B vs C), one at a time.
+
+### Dataset and relevance judgements
+
+25 queries, one per selected page, in `data/queries/retrieval_queries.json`. Each carries a
+grounding string that `scripts/check_queries.py` verifies is present on the page the query names
+and absent from all 24 others. 22 are grounded in the source PDF's own text layer, so their
+labels depend on no reader; 3 are grounded in PATRAM output only, because those pages have no
+usable text layer.
+
+Relevance is judged per **page**, never per chunk: a chunk is an artefact of one condition's
+chunking, so chunk-level judgements would not be comparable across conditions, while the page is
+the same fact everywhere and is what a citation must name.
+
+### Index statistics
+
+| Condition | Chunks | Pages covered | Mean words/chunk | Longest chunk | Oversize | Vocabulary |
+|---|---|---|---|---|---|---|
+| A | 69 | 24 / 25 | 103.0 | 120 | 0 | 2,461 |
+| B | 101 | 25 / 25 | 107.8 | 120 | 0 | 2,585 |
+| C | 99 | 25 / 25 | 90.7 | **767** | 10 | 2,584 |
+
+(Corrected 2026-12-26: this table first recorded C's mean as 93.1 words and the vocabularies as
+2,591 and 2,590. Those were measured before the heading-duplication and Devanagari tokeniser
+fixes and were stale. The figures above come from the current `data/processed/build_report.json`.
+The retrieval metrics below were always measured after both fixes and are unaffected.)
+
+### Results
+
+| Condition | MRR | Recall@1 | Recall@3 | Recall@5 | Recall@10 |
+|---|---|---|---|---|---|
+| A  PyMuPDF + flat | 0.848 | 0.840 | 0.840 | 0.880 | 0.880 |
+| B  PATRAM + flat | **0.980** | **0.960** | **1.000** | **1.000** | **1.000** |
+| C  PATRAM + structure | 0.910 | 0.880 | 0.920 | 0.960 | 0.960 |
+
+Per-query first relevant rank, for the five queries where the conditions disagree (all twenty
+others are rank 1 in all three):
+
+| Query | Page | A | B | C |
+|---|---|---|---|---|
+| q05 | `mospi:p19` GVA table | 5 | 2 | **not retrieved** |
+| q08 | `mospi:p152` abbreviations | **not retrieved** | 1 | 4 |
+| q09 | `mospi:p156` NE budget table | **not retrieved** | 1 | 1 |
+| q10 | `chapters:p45` list of charts | 1 | 1 | 2 |
+| q25 | `mospi:p1` cover | **not retrieved** | 1 | 1 |
+
+### Conclusion
+
+**On this evidence the hypothesis is half right and half wrong.**
+
+1. **The reader matters, and PATRAM wins decisively.** B beats A on every metric (MRR 0.980 vs
+   0.848). The entire gap is the three pages conventional extraction cannot read: `mospi:p1`
+   yields no text at all, `p152` and `p156` yield 39 and 40 characters of running header. A
+   cannot retrieve what it never indexed. This is the clearest result of the stage and it is a
+   property of the documents, not of the retriever.
+2. **Structure-aware chunking did not improve retrieval. It made it worse.** C scores below B on
+   every metric. The research question's answer, for this configuration, is **no**.
+
+### Why C underperforms
+
+Two mechanisms, both visible in the artefacts:
+
+1. **BM25 length normalisation penalises whole tables.** Keeping a table intact is the point of
+   C, but it produces chunks up to 767 words against a uniform 120 in B, and with b=0.75 a long
+   chunk is scored down. On q05 the gold page's two GVA tables became 248-word chunks in C and
+   were beaten by shorter chunks elsewhere; in B the same content sat in 120-word windows and
+   ranked 2nd. The page was not retrieved at all in C.
+2. **Heading paths add matchable terms to competing pages.** Prefixing every chunk with its
+   heading path helps when the heading is the query's subject and hurts when another page's
+   heading happens to match the query wording better than the target page's body.
+
+A defect found and fixed during the run is worth recording: the first implementation emitted
+each heading's text **twice**, once as the path prefix and once as its own block, doubling its
+term frequency. Fixed in `src/chunks.py`, with a regression test. Before the fix C scored MRR
+0.940; after it, 0.910. The pre-fix number was inflated by an artefact and should not be cited.
+
+### Limitations
+
+These numbers are weak evidence and should not be reported as settled.
+
+1. **The task is close to saturated.** 20 of 25 queries are answered at rank 1 by all three
+   conditions. With a 25-page corpus and keyword-bearing queries, BM25 has little room to
+   discriminate, so the metrics measure the three unreadable pages more than they measure
+   chunking.
+2. **One query per page, 25 queries total.** A single query changing rank moves MRR by about
+   0.04, so the B/C gap of 0.07 rests on roughly two queries.
+3. **BM25 only.** No dense or hybrid retrieval was tried. Structure-aware chunking may well
+   behave differently under an embedding model, where chunk length is not penalised the same way.
+   The conclusion above is specific to lexical retrieval.
+4. **Chunk sizes were not tuned.** 120/30 and 180 words were chosen once and never varied. C's
+   disadvantage is partly a length-normalisation effect, which a size sweep or a per-condition
+   budget could change.
+5. **Queries were written by the project with knowledge of the corpus**, so they are not a
+   neutral sample of what a user would ask.
+6. **No answer quality is measured here.** Retrieving the right page says nothing about whether
+   the text on it is read correctly; the collapsed headers and phantom row recorded in the
+   previous entry are untouched by these metrics.
+
+### Separation from E0
+
+Recall@K and MRR measure retrieval. E0's WER 0.0149 and CER 0.0029 measure reading accuracy on
+one page, and remain a separate evaluation. The two are not combined into any single score.
+
+### Next experiment
+
+Before concluding anything about structure, the discriminating power of the evaluation has to
+rise. In order: harder queries that do not share surface vocabulary with their page; a chunk
+size sweep so C is not judged at one arbitrary budget; and dense or hybrid retrieval, where the
+length penalty that dominates C's result does not apply. Stage 3 (answers, citations,
+abstention) is separate from all of these.
+
+---
+
+## B/C diagnostic: why did structure-aware chunking score below flat chunking?
+
+**Status:** Complete. **These are diagnostics, not benchmark conditions.** A, B and C remain the
+benchmark; the variants below exist only to attribute C's deficit and must not be quoted as
+independent results.
+**Logged:** 2026-12-26
+**Script:** `scripts/diagnose_bc.py` | **Variants:** `src/chunk_variants.py`
+**Summary artefact:** `data/reports/bc_diagnostic.json`
+
+### Question
+
+Condition C differs from condition B in two ways at once: its chunks carry a heading-path prefix,
+and its chunks are far longer because a table is never split. Which of the two causes the deficit?
+
+### Method
+
+Two variants, each holding one difference at C's value and changing the other. Both reuse C's
+block grouping (`_grouped_blocks`) so the grouping is identical by construction.
+
+| | Heading prefix | Tables kept whole |
+|---|---|---|
+| C (benchmark) | yes | yes |
+| C-noprefix | **no** (kept as metadata) | yes |
+| C-bounded | yes | **no**, split into row groups of at most 120 words with the header rows repeated |
+
+**Controls.** The 25-query benchmark is unchanged. BM25 (k1=1.5, b=0.75), k=10, the tokeniser,
+page-level relevance and the PATRAM outputs are identical across all four. C-bounded's budget was
+set once to 120 words, matching condition B's flat window so the two are comparable on length; it
+was not tuned against the scores. The script asserts that re-scoring the saved B and C chunk sets
+reproduces their committed MRR before it does anything else, and writes only to
+`data/processed/diagnostics/`. No original artefact is overwritten.
+
+### Results
+
+| | MRR | Recall@1 | Recall@3 | Recall@5 | Recall@10 |
+|---|---|---|---|---|---|
+| B  PATRAM + flat | **0.980** | **0.960** | **1.000** | **1.000** | **1.000** |
+| C  PATRAM + structure | 0.910 | 0.880 | 0.920 | 0.960 | 0.960 |
+| C-noprefix *(diagnostic)* | 0.838 | 0.800 | 0.840 | 0.920 | 0.920 |
+| C-bounded *(diagnostic)* | 0.940 | 0.920 | 0.960 | 0.960 | 0.960 |
+
+| | Chunks | Mean words | Median | Max | Over 180 words | Pages |
+|---|---|---|---|---|---|---|
+| B | 101 | 107.8 | 120 | 120 | 0 | 25 |
+| C | 99 | 90.7 | 38 | 767 | 13 | 25 |
+| C-noprefix | 99 | 82.9 | 31 | 767 | 13 | 25 |
+| C-bounded | 157 | 72.4 | 84 | 210 | 2 | 25 |
+
+Per-query first relevant rank, for the five queries where any condition differs. The other twenty
+are rank 1 everywhere.
+
+| Query | Gold page | B | C | C-noprefix | C-bounded |
+|---|---|---|---|---|---|
+| q05 | `mospi:p19` GVA table | 2 | – | – | – |
+| q08 | `mospi:p152` abbreviations | 1 | 4 | – | 2 |
+| q10 | `chapters:p45` list of charts | 1 | 2 | 2 | 1 |
+| q24 | `stat_appendix:p205` mortality | 1 | 1 | 5 | 1 |
+| q25 | `mospi:p1` cover | 1 | 1 | 4 | 1 |
+
+### Finding 1: heading prefixes help. The earlier speculation was wrong.
+
+Removing the prefix makes retrieval **worse**, not better: MRR 0.910 to 0.838, and q08, q24 and
+q25 all degrade. The previous entry suggested prefixes might be hurting C by adding matchable
+terms to competing pages. **That was speculation and the diagnostic contradicts it.** Heading
+context is a net benefit; it should be kept.
+
+### Finding 2: chunk length is the main cause, and it is partly recoverable
+
+Bounding chunk length lifts C from 0.910 to 0.940 and recovers q08 (rank 4 to 2) and q10 (2 to 1).
+BM25's length normalisation with b=0.75 scores a long chunk down, and C's whole-table chunks run
+to 767 words against a uniform 120 in B.
+
+The mechanism is visible per query. On q08 the gold page's content sits in a single 239-word chunk
+in C but in three 120-word windows in B, and C's best gold chunk scores 9.97 against B's 14.74. On
+q10 the gold page is one 509-word chunk in C against six 120-word windows in B.
+
+Repeating table header rows in every row group means a split table stays interpretable: the column
+meanings travel with the numbers.
+
+### Finding 3: bounding does not fix q05, and the reason is a third mechanism
+
+q05 is not retrieved by C, C-noprefix **or** C-bounded, while B ranks it 2nd. Best-scoring chunk
+for the gold page against the winning distractor:
+
+| | Distractor `infographics:p5` | Gold `mospi:p19` |
+|---|---|---|
+| B | 13.89 (120 w) | 12.22 (120 w) |
+| C | **16.10** (63 w) | 7.16 (248 w) |
+| C-noprefix | 3.98 (5 w) | 7.40 (245 w) |
+| C-bounded | — | 8.33 (122 w) |
+
+Two things are happening, and they compound:
+
+1. **The distractor's heading is almost the query.** `infographics:p5` carries the heading
+   "Broad-Based Growth in Real Gross Value Added (%)". The prefix lifts its chunk from 3.98 to
+   16.10. The gold page's only heading is the running header "Annual Report 2025-26", which is
+   shared with every other page of that document and matches nothing. The prefix mechanism that
+   helps on average hurts here, because heading quality is uneven: PATRAM emitted a running header
+   as a heading on the gold page and a real section title on the distractor.
+2. **Splitting a table separates co-occurring query terms.** In B one 120-word window happens to
+   contain the table title, the primary-sector rows and the unit together, so several query terms
+   co-occur in one chunk and BM25 rewards that. In C-bounded the title sits in a 23-word group and
+   the numbers in later row groups, so no single chunk holds them all; the best gold chunk reaches
+   only 8.33. Bounding cures the length penalty and introduces a dispersion penalty in its place.
+
+This is the most informative result of the diagnostic: **flat overlapping windows have a real
+advantage for lexical retrieval that structure-aware chunking gives up**, independent of chunk
+length. Overlapping windows maximise the chance that query terms land in one chunk; structural
+boundaries deliberately do the opposite.
+
+### Interpretation
+
+C's deficit is not one effect but two, pulling in opposite directions from the prefix:
+
+- heading prefixes: **helping** (+0.072 MRR, from the C vs C-noprefix contrast)
+- oversized chunks: **hurting** (+0.030 MRR recovered by bounding)
+- term dispersion across structural boundaries: **hurting**, not fixed by bounding, and the sole
+  remaining cause of the q05 failure
+
+Even the best diagnostic variant (C-bounded, 0.940) stays below B (0.980). On this benchmark,
+**structure-aware chunking still does not beat flat chunking for BM25 retrieval**, and the Stage 2
+conclusion stands. What changed is the explanation: it is chunk length plus term dispersion, not
+heading prefixes.
+
+### Limitations
+
+1. **The benchmark is still near-saturated.** 20 of 25 queries are rank 1 in every condition. All
+   four systems are separated by about two queries, and a 0.04 MRR step is one query changing rank.
+   No difference reported here is statistically meaningful on 25 queries; these are diagnostic
+   attributions, not measurements of general performance.
+2. **q05 alone accounts for most of the residual B/C gap.** With one query driving a conclusion,
+   the mechanism in Finding 3 should be regarded as a hypothesis supported by one worked example,
+   not an established property.
+3. **Two parameter values were chosen, not swept.** C-bounded uses 120 words because B does. No
+   sweep over chunk sizes or over BM25's `b` was run, and the length effect is precisely the kind
+   that a `b` sweep would change.
+4. **Lexical retrieval only.** The dispersion advantage of overlapping windows is specific to bag-
+   of-words matching. Under a dense retriever, a coherent table with its header is plausibly a
+   better unit than an arbitrary 120-word slice. Nothing here speaks to that.
+5. **Two C-bounded chunks still exceed the budget** (max 210 words): single table rows wide enough
+   that splitting them would cut a row in half, which the implementation refuses to do.
+6. A defect was found and fixed during this diagnostic: the bounded splitter budgeted the table
+   body only, excluding the heading prefix, so chunks came out at up to 123 words while claiming
+   120. Fixed in `src/chunk_variants.py` with a regression test, and the figures above are from
+   after the fix.
+
+### Remaining concerns
+
+- The evaluation cannot currently distinguish these systems, and no amount of further variant
+  building will change that. Harder queries are the prerequisite for every other question here.
+- Heading quality is uneven in PATRAM's output: a running header and a section title both arrive
+  as a `heading` block. The q05 distractor wins partly because of this. Distinguishing running
+  headers from real headings is a concrete, testable improvement to condition C, and it is a change
+  to the chunker rather than to the model or the dataset.
+
+### Next step
+
+Not more variants. Harder queries first, then a chunk-size and `b` sweep, then dense or hybrid
+retrieval. Stage 3 remains separate.

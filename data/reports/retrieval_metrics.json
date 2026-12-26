@@ -1,0 +1,50 @@
+{
+  "query_set": "abc-retrieval-v1",
+  "queries": 25,
+  "settings": {
+    "k": 10,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "relevance": "page level; a chunk list is collapsed to pages, each page taking its best chunk's rank"
+  },
+  "conditions": {
+    "A": {
+      "label": "PyMuPDF + flat",
+      "reader": "pymupdf",
+      "strategy": "flat",
+      "chunks": 69,
+      "queries": 25,
+      "MRR": 0.848,
+      "Recall@1": 0.84,
+      "Recall@3": 0.84,
+      "Recall@5": 0.88,
+      "Recall@10": 0.88
+    },
+    "B": {
+      "label": "PATRAM + flat",
+      "reader": "patram",
+      "strategy": "flat",
+      "chunks": 101,
+      "queries": 25,
+      "MRR": 0.98,
+      "Recall@1": 0.96,
+      "Recall@3": 1.0,
+      "Recall@5": 1.0,
+      "Recall@10": 1.0
+    },
+    "C": {
+      "label": "PATRAM + structure",
+      "reader": "patram",
+      "strategy": "structure",
+      "chunks": 99,
+      "queries": 25,
+      "MRR": 0.91,
+      "Recall@1": 0.88,
+      "Recall@3": 0.92,
+      "Recall@5": 0.96,
+      "Recall@10": 0.96
+    }
+  },
+  "queries_grounded_in_pdf_text_layer": 22,
+  "queries_grounded_in_patram_output_only": 3
+}

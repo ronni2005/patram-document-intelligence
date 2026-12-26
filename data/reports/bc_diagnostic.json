@@ -1,0 +1,447 @@
+{
+  "diagnostic": "bc-variants-v1",
+  "created": "2026-12-26",
+  "note": "Diagnostic variants of condition C, not benchmark conditions. Conditions A, B and C are unchanged and their results remain the benchmark.",
+  "settings": {
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "k": 10,
+    "bounded_words": 120,
+    "query_set": "abc-retrieval-v1 (unchanged, 25 queries)"
+  },
+  "variants": {
+    "C-noprefix": "C's block grouping; heading_path kept as metadata, excluded from searchable text. Isolates the heading-prefix effect.",
+    "C-bounded": "C's heading prefixes; tables split into row groups of at most 120 words with the header rows repeated in each group. Isolates the chunk-length effect."
+  },
+  "results": {
+    "B": {
+      "label": "B  PATRAM + flat",
+      "chunks": 101,
+      "queries": 25,
+      "MRR": 0.98,
+      "Recall@1": 0.96,
+      "Recall@3": 1.0,
+      "Recall@5": 1.0,
+      "Recall@10": 1.0,
+      "mean_words": 107.8,
+      "median_words": 120,
+      "max_words": 120,
+      "chunks_over_180_words": 0,
+      "oversize_chunks": 0,
+      "pages_covered": 25
+    },
+    "C": {
+      "label": "C  PATRAM + structure",
+      "chunks": 99,
+      "queries": 25,
+      "MRR": 0.91,
+      "Recall@1": 0.88,
+      "Recall@3": 0.92,
+      "Recall@5": 0.96,
+      "Recall@10": 0.96,
+      "mean_words": 90.7,
+      "median_words": 38,
+      "max_words": 767,
+      "chunks_over_180_words": 13,
+      "oversize_chunks": 10,
+      "pages_covered": 25
+    },
+    "C-noprefix": {
+      "label": "C-noprefix  heading path as metadata only",
+      "chunks": 99,
+      "queries": 25,
+      "MRR": 0.838,
+      "Recall@1": 0.8,
+      "Recall@3": 0.84,
+      "Recall@5": 0.92,
+      "Recall@10": 0.92,
+      "mean_words": 82.9,
+      "median_words": 31,
+      "max_words": 767,
+      "chunks_over_180_words": 13,
+      "oversize_chunks": 10,
+      "pages_covered": 25
+    },
+    "C-bounded": {
+      "label": "C-bounded   tables split, <= 120 words",
+      "chunks": 157,
+      "queries": 25,
+      "MRR": 0.94,
+      "Recall@1": 0.92,
+      "Recall@3": 0.96,
+      "Recall@5": 0.96,
+      "Recall@10": 0.96,
+      "mean_words": 72.4,
+      "median_words": 84,
+      "max_words": 210,
+      "chunks_over_180_words": 2,
+      "oversize_chunks": 6,
+      "pages_covered": 25
+    }
+  },
+  "queries_with_differing_ranks": [
+    {
+      "query_id": "q05",
+      "gold": "mospi_annual_report_2025_26:p19",
+      "B": 2,
+      "C": null,
+      "C-noprefix": null,
+      "C-bounded": null
+    },
+    {
+      "query_id": "q25",
+      "gold": "mospi_annual_report_2025_26:p1",
+      "B": 1,
+      "C": 1,
+      "C-noprefix": 4,
+      "C-bounded": 1
+    },
+    {
+      "query_id": "q08",
+      "gold": "mospi_annual_report_2025_26:p152",
+      "B": 1,
+      "C": 4,
+      "C-noprefix": null,
+      "C-bounded": 2
+    },
+    {
+      "query_id": "q10",
+      "gold": "esurvey_2025_26_chapters:p45",
+      "B": 1,
+      "C": 2,
+      "C-noprefix": 2,
+      "C-bounded": 1
+    },
+    {
+      "query_id": "q24",
+      "gold": "esurvey_2025_26_stat_appendix:p205",
+      "B": 1,
+      "C": 1,
+      "C-noprefix": 5,
+      "C-bounded": 1
+    }
+  ],
+  "b_vs_c_diagnosis": [
+    {
+      "query_id": "q05",
+      "query": "What was the gross value added of the primary sector in 2023-24 in crore?",
+      "gold_pages": [
+        "mospi_annual_report_2025_26:p19"
+      ],
+      "rank_B": 2,
+      "rank_C": null,
+      "top_chunks": {
+        "B": [
+          {
+            "rank": 1,
+            "chunk_id": "B:esurvey_2025_26_infographics:p5:c2",
+            "score": 13.88783,
+            "page_ref": "esurvey_2025_26_infographics:p5",
+            "words": 120,
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "chunk_id": "B:mospi_annual_report_2025_26:p19:c4",
+            "score": 12.21973,
+            "page_ref": "mospi_annual_report_2025_26:p19",
+            "words": 120,
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "chunk_id": "B:mospi_annual_report_2025_26:p19:c1",
+            "score": 12.081226,
+            "page_ref": "mospi_annual_report_2025_26:p19",
+            "words": 120,
+            "is_gold": true
+          },
+          {
+            "rank": 4,
+            "chunk_id": "B:esurvey_2025_26_chapters:p106:c3",
+            "score": 11.434762,
+            "page_ref": "esurvey_2025_26_chapters:p106",
+            "words": 120,
+            "is_gold": false
+          },
+          {
+            "rank": 5,
+            "chunk_id": "B:esurvey_2025_26_chapters:p106:c4",
+            "score": 10.688607,
+            "page_ref": "esurvey_2025_26_chapters:p106",
+            "words": 38,
+            "is_gold": false
+          }
+        ],
+        "C": [
+          {
+            "rank": 1,
+            "chunk_id": "C:esurvey_2025_26_infographics:p5:c6",
+            "score": 16.103722,
+            "page_ref": "esurvey_2025_26_infographics:p5",
+            "words": 63,
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "chunk_id": "C:esurvey_2025_26_chapters:p106:c4",
+            "score": 13.475226,
+            "page_ref": "esurvey_2025_26_chapters:p106",
+            "words": 122,
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "chunk_id": "C:esurvey_2025_26_infographics:p12:c1",
+            "score": 11.591042,
+            "page_ref": "esurvey_2025_26_infographics:p12",
+            "words": 82,
+            "is_gold": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "C:esurvey_2025_26_chapters:p113:c2",
+            "score": 11.423253,
+            "page_ref": "esurvey_2025_26_chapters:p113",
+            "words": 128,
+            "is_gold": false
+          },
+          {
+            "rank": 5,
+            "chunk_id": "C:esurvey_2025_26_chapters:p113:c4",
+            "score": 10.747177,
+            "page_ref": "esurvey_2025_26_chapters:p113",
+            "words": 210,
+            "is_gold": false
+          }
+        ]
+      },
+      "gold_page_chunk_words_B": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        117
+      ],
+      "gold_page_chunk_words_C": [
+        23,
+        248,
+        22,
+        248,
+        35
+      ]
+    },
+    {
+      "query_id": "q08",
+      "query": "What does the abbreviation C&QCD stand for in the ministry's list of abbreviations?",
+      "gold_pages": [
+        "mospi_annual_report_2025_26:p152"
+      ],
+      "rank_B": 1,
+      "rank_C": 4,
+      "top_chunks": {
+        "B": [
+          {
+            "rank": 1,
+            "chunk_id": "B:mospi_annual_report_2025_26:p152:c1",
+            "score": 14.739503,
+            "page_ref": "mospi_annual_report_2025_26:p152",
+            "words": 120,
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "chunk_id": "B:esurvey_2025_26_chapters:p60:c1",
+            "score": 10.910066,
+            "page_ref": "esurvey_2025_26_chapters:p60",
+            "words": 120,
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "chunk_id": "B:pmusha_guidelines:p41:c2",
+            "score": 9.975794,
+            "page_ref": "pmusha_guidelines:p41",
+            "words": 120,
+            "is_gold": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "B:pmusha_guidelines:p21:c1",
+            "score": 9.093629,
+            "page_ref": "pmusha_guidelines:p21",
+            "words": 120,
+            "is_gold": false
+          },
+          {
+            "rank": 5,
+            "chunk_id": "B:esurvey_2025_26_chapters:p222:c2",
+            "score": 8.995644,
+            "page_ref": "esurvey_2025_26_chapters:p222",
+            "words": 120,
+            "is_gold": false
+          }
+        ],
+        "C": [
+          {
+            "rank": 1,
+            "chunk_id": "C:esurvey_2025_26_chapters:p60:c1",
+            "score": 11.369915,
+            "page_ref": "esurvey_2025_26_chapters:p60",
+            "words": 157,
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "chunk_id": "C:pmusha_guidelines:p21:c1",
+            "score": 10.728791,
+            "page_ref": "pmusha_guidelines:p21",
+            "words": 55,
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "chunk_id": "C:esurvey_2025_26_chapters:p222:c2",
+            "score": 10.352188,
+            "page_ref": "esurvey_2025_26_chapters:p222",
+            "words": 265,
+            "is_gold": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "C:mospi_annual_report_2025_26:p152:c1",
+            "score": 9.971411,
+            "page_ref": "mospi_annual_report_2025_26:p152",
+            "words": 239,
+            "is_gold": true
+          },
+          {
+            "rank": 5,
+            "chunk_id": "C:esurvey_2025_26_chapters:p113:c2",
+            "score": 9.862785,
+            "page_ref": "esurvey_2025_26_chapters:p113",
+            "words": 128,
+            "is_gold": false
+          }
+        ]
+      },
+      "gold_page_chunk_words_B": [
+        120,
+        120,
+        63
+      ],
+      "gold_page_chunk_words_C": [
+        239,
+        10
+      ]
+    },
+    {
+      "query_id": "q10",
+      "query": "On which page is the chart of patent applications listed in the list of charts?",
+      "gold_pages": [
+        "esurvey_2025_26_chapters:p45"
+      ],
+      "rank_B": 1,
+      "rank_C": 2,
+      "top_chunks": {
+        "B": [
+          {
+            "rank": 1,
+            "chunk_id": "B:esurvey_2025_26_chapters:p45:c1",
+            "score": 20.601086,
+            "page_ref": "esurvey_2025_26_chapters:p45",
+            "words": 120,
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "chunk_id": "B:esurvey_2025_26_infographics:p1:c1",
+            "score": 13.016962,
+            "page_ref": "esurvey_2025_26_infographics:p1",
+            "words": 41,
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "chunk_id": "B:mospi_annual_report_2025_26:p33:c1",
+            "score": 12.150219,
+            "page_ref": "mospi_annual_report_2025_26:p33",
+            "words": 120,
+            "is_gold": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "B:esurvey_2025_26_infographics:p12:c2",
+            "score": 12.147801,
+            "page_ref": "esurvey_2025_26_infographics:p12",
+            "words": 116,
+            "is_gold": false
+          },
+          {
+            "rank": 5,
+            "chunk_id": "B:esurvey_2025_26_chapters:p106:c3",
+            "score": 11.981467,
+            "page_ref": "esurvey_2025_26_chapters:p106",
+            "words": 120,
+            "is_gold": false
+          }
+        ],
+        "C": [
+          {
+            "rank": 1,
+            "chunk_id": "C:mospi_annual_report_2025_26:p120:c1",
+            "score": 16.303425,
+            "page_ref": "mospi_annual_report_2025_26:p120",
+            "words": 166,
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "chunk_id": "C:esurvey_2025_26_chapters:p45:c1",
+            "score": 15.861046,
+            "page_ref": "esurvey_2025_26_chapters:p45",
+            "words": 509,
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "chunk_id": "C:esurvey_2025_26_infographics:p1:c1",
+            "score": 14.367885,
+            "page_ref": "esurvey_2025_26_infographics:p1",
+            "words": 38,
+            "is_gold": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "C:esurvey_2025_26_chapters:p106:c4",
+            "score": 13.729671,
+            "page_ref": "esurvey_2025_26_chapters:p106",
+            "words": 122,
+            "is_gold": false
+          },
+          {
+            "rank": 5,
+            "chunk_id": "C:esurvey_2025_26_infographics:p12:c2",
+            "score": 12.572275,
+            "page_ref": "esurvey_2025_26_infographics:p12",
+            "words": 84,
+            "is_gold": false
+          }
+        ]
+      },
+      "gold_page_chunk_words_B": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        62
+      ],
+      "gold_page_chunk_words_C": [
+        509,
+        1
+      ]
+    }
+  ]
+}

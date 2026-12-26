@@ -1,8 +1,8 @@
 # Project Progress
 
 ## Current Status
-PATRAM inference milestone closed: dataset, batch inference and initial output quality
-verification complete. Retrieval experiments not started.
+Stage 2 complete: A/B/C retrieval and indexing implemented, tested and measured.
+Stage 3 (answers, citations, abstention) not started.
 
 ## Completed
 - [x] Created public GitHub repository.
@@ -17,6 +17,8 @@ verification complete. Retrieval experiments not started.
 - [x] PATRAM smoke test on 3 pages, inspected by hand (2026-12-26).
 - [x] **PATRAM inference on all 25 pages: 25/25 complete, 0 failures, 55.0 min** (2026-12-26).
 - [x] Initial output quality verification: 5 pages inspected against their source (2026-12-26).
+- [x] **Stage 2: A/B/C retrieval and indexing** — common chunk schema, BM25, 25-query
+      evaluation set with verified page labels, Recall@K and MRR (2026-12-26).
 - [ ] Finalized system architecture.
 - [ ] Implemented baseline pipeline.
 - [ ] Conducted experiments.
@@ -24,7 +26,7 @@ verification complete. Retrieval experiments not started.
 - [ ] Prepared final submission.
 
 ## Current Task
-PATRAM batch inference over the 25 selected pages — **complete**.
+Stage 2, A/B/C retrieval and indexing — **complete**. See `docs/retrieval_abc.md`.
 
 | Step | Status |
 |---|---|
@@ -45,8 +47,59 @@ These are visual judgements, not computed metrics. No WER/CER was scored on thes
 The p115 output is **retained unchanged** and recorded as a known table-structure limitation.
 
 ## Next Stage
-Retrieval experiments comparing structured and flattened document representations, over the 25
-page outputs. E2 (chunking strategy comparison) follows.
+Stage 3: answer generation, page-level citations and abstention. Before any claim is made about
+structure, the retrieval evaluation needs more discriminating power — see the limitations in
+`EXPERIMENT_LOG.md`.
+
+### Stage 2 result (2026-12-26)
+
+**Research question:** does preserving document structure improve retrieval accuracy compared
+with conventional flattened-text RAG?
+
+| Condition | Reader | Chunking | MRR | Recall@1 | Recall@5 |
+|---|---|---|---|---|---|
+| A | PyMuPDF | flat | 0.848 | 0.840 | 0.880 |
+| B | PATRAM | flat (same chunker as A) | **0.980** | **0.960** | **1.000** |
+| C | PATRAM | structure-aware | 0.910 | 0.880 | 0.960 |
+
+**The reader matters: PATRAM beats conventional extraction.** The whole A-to-B gap is three
+pages PyMuPDF cannot read (`mospi:p1` yields nothing, `p152` and `p156` yield 39 and 40
+characters of running header). Condition A keeps those failures rather than borrowing PATRAM's
+text, so it indexes 24 of 25 pages.
+
+**Structure-aware chunking did not help. It scored below flat chunking on every metric**, mainly
+because BM25's length normalisation penalises the whole-table chunks that are the point of C
+(up to 767 words against a uniform 120 in B). On the evidence available the answer to the
+research question is **no**, for lexical retrieval at these chunk sizes.
+
+Treat this as preliminary: 20 of 25 queries are rank 1 in all three conditions, so the task is
+close to saturated and the B/C gap rests on about two queries. Limitations are listed in full in
+`EXPERIMENT_LOG.md`.
+
+### B/C diagnostic (2026-12-26) — diagnostics, not benchmark conditions
+
+Two controlled variants of C, each changing one thing, to attribute the deficit:
+
+| | MRR | Recall@1 |
+|---|---|---|
+| B (benchmark) | 0.980 | 0.960 |
+| C (benchmark) | 0.910 | 0.880 |
+| C-noprefix *(diagnostic)* — heading path as metadata only | 0.838 | 0.800 |
+| C-bounded *(diagnostic)* — tables split at 120 words, headers repeated | 0.940 | 0.920 |
+
+- **Heading prefixes help.** Removing them makes things worse (0.910 to 0.838). The earlier
+  speculation that prefixes were hurting C was wrong and has been corrected in the log.
+- **Chunk length hurts and is partly recoverable.** Bounding lifts C to 0.940 and fixes two
+  queries. BM25 scores a 767-word chunk down against B's uniform 120.
+- **A third mechanism remains.** q05 fails in C, C-noprefix *and* C-bounded. Splitting a table
+  separates query terms that a flat overlapping window keeps together, and on that query the
+  distractor page's heading is nearly the query text while the gold page's only heading is a
+  running header. Overlapping windows have a real lexical-retrieval advantage that structural
+  boundaries give up.
+
+C-bounded (0.940) still trails B (0.980), so the Stage 2 conclusion stands; only the explanation
+changed. Concrete follow-up identified: PATRAM emits running headers and real section titles both
+as `heading` blocks, and telling them apart is a testable improvement to C.
 
 ### Inference output inventory (2026-12-26)
 
@@ -71,8 +124,8 @@ Part A (research) runs in parallel with Part B (building the system from its fin
 |---|---|---|---|
 | E0 | PATRAM reading quality | Document processing | Done (pilot) |
 | E1 | Best representation | Storage/indexing | Done (structural only; no format selected) |
-| E2 | Best chunking strategy | Index construction | Next |
-| E3 | Retrieval performance | Retrieval engine | Pending |
+| E2 | Best chunking strategy | Index construction | First pass done (flat vs structure-aware; flat won on BM25, evaluation not yet discriminating) |
+| E3 | Retrieval performance | Retrieval engine | First pass done (BM25 A/B/C, Recall@K and MRR) |
 | E4 | Tables, charts and structure | Structured retrieval | Pending |
 | E5 | Reranking and answer quality | QA pipeline | Pending |
 | E6 | Citations and abstention | Reliable answers | Pending |
@@ -85,6 +138,17 @@ Part B: multi-document ingestion, PATRAM processing, structured storage and inde
 - Downstream retrieval evaluation of representations.
 - **20 of the 25 pages have not been compared against their source.** Five were inspected;
   the rest are unverified for reading accuracy.
+- **The retrieval evaluation is close to saturated** and cannot yet separate chunking
+  strategies: harder queries, a chunk-size sweep and dense or hybrid retrieval are all needed
+  before the structure question is answered properly. The B/C diagnostic confirmed that no
+  further variant building will help until the queries get harder.
+- **Running headers are indexed as headings.** PATRAM emits `# Annual Report 2025-26` as a
+  heading on body pages, so condition C prefixes chunks with a string shared across a whole
+  document. Identified as a concrete fix to the chunker, not yet implemented.
+- **Generated retrieval artefacts stay local.** `data/processed/` holds the chunk sets and
+  indexes, which embed the document text, so it is gitignored for the same reason as
+  `data/raw/`. Only the numbers-only `data/reports/retrieval_metrics.json` is committed.
+  Everything rebuilds with `python scripts/build_abc.py && python scripts/run_retrieval.py`.
 - **Undecided: whether the 25 page outputs are committed to the public repository.** They are
   close transcriptions of documents whose `redistribution_permission` is recorded as `unclear`,
   which is why `data/raw/` is gitignored. Reproducibility argues for committing them; the

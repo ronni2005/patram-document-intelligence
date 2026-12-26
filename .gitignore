@@ -31,3 +31,10 @@ patram_pages*.zip
 results.jsonl
 failures.jsonl
 run_manifest.json
+
+# A/B/C retrieval artefacts (scripts/build_abc.py, scripts/run_retrieval.py). chunks_*.jsonl
+# and retrieval_*.json embed the document text itself, so they fall under the same
+# redistribution caution as data/raw/ and the PATRAM outputs above. All are rebuildable from
+# the manifest, the PDFs and patram_pages.zip. The numbers-only summary at
+# data/reports/retrieval_metrics.json is tracked on purpose and is not covered here.
+/data/processed/

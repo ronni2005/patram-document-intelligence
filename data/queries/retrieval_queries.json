@@ -1,0 +1,258 @@
+{
+  "_comment": "Page-level relevance judgements for the A/B/C retrieval comparison. One query per selected page. 'relevant_pages' holds page_refs in the form <document_id>:p<pdf_page>, where pdf_page is the 1-based position in the file, matching Page.page_number and data/manifest.json, NOT the printed folio. 'grounding' is a distinctive string that must appear on the gold page; scripts/check_queries.py verifies it is present there and absent from every other selected page. 'verified_from' records where the grounding was confirmed: pdf_text_layer means it was found in the source PDF's own text, so the label does not depend on any reader; patram_output means the page has no usable text layer and the grounding could only be confirmed in PATRAM's output. Condition A is expected to fail the patram_output queries; that is the measurement, not a defect in the query set.",
+  "query_set": "abc-retrieval-v1",
+  "created": "2026-12-26",
+  "queries": [
+    {
+      "query_id": "q01",
+      "query": "What weightage in marks is given for a department with a teacher-pupil ratio between 1:20 and 1:29?",
+      "relevant_pages": [
+        "pmusha_guidelines:p30"
+      ],
+      "grounding": "Teacher-Pupil Ratio",
+      "verified_from": "pdf_text_layer",
+      "targets": "table lookup, near-duplicate weight tables on one page"
+    },
+    {
+      "query_id": "q02",
+      "query": "On which page do the PM-USHA guidelines begin the chapter on short-listing criteria under components?",
+      "relevant_pages": [
+        "pmusha_guidelines:p3"
+      ],
+      "grounding": "CHAPTER-VIII",
+      "verified_from": "pdf_text_layer",
+      "targets": "table of contents, row integrity between title and page number"
+    },
+    {
+      "query_id": "q03",
+      "query": "What Output-Outcome framework must each unit provide to its State or UT every quarter?",
+      "relevant_pages": [
+        "pmusha_guidelines:p21"
+      ],
+      "grounding": "quarterly consolidated Output-Outcome Framework",
+      "verified_from": "pdf_text_layer",
+      "targets": "prose plus a table with merged row headers and empty cells"
+    },
+    {
+      "query_id": "q04",
+      "query": "Which activities are allowed under the gender inclusion and equity initiative, such as sensitisation workshops and combined hostels?",
+      "relevant_pages": [
+        "pmusha_guidelines:p41"
+      ],
+      "grounding": "sensitisation workshops",
+      "verified_from": "pdf_text_layer",
+      "targets": "lettered sub-headings over near-identical weight tables"
+    },
+    {
+      "query_id": "q05",
+      "query": "What was the gross value added of the primary sector in 2023-24 in crore?",
+      "relevant_pages": [
+        "mospi_annual_report_2025_26:p19"
+      ],
+      "grounding": "26,97,294",
+      "verified_from": "pdf_text_layer",
+      "targets": "two-level column headers with hierarchical indented row labels"
+    },
+    {
+      "query_id": "q06",
+      "query": "How often is the Index of Industrial Production released and with what time lag?",
+      "relevant_pages": [
+        "mospi_annual_report_2025_26:p33"
+      ],
+      "grounding": "Quick Estimates",
+      "verified_from": "pdf_text_layer",
+      "targets": "prose, then a line chart carrying its own data table"
+    },
+    {
+      "query_id": "q07",
+      "query": "Which commission reviewed the Indian Statistical System in 2001 before the National Statistical Commission was set up?",
+      "relevant_pages": [
+        "mospi_annual_report_2025_26:p120"
+      ],
+      "grounding": "Rangarajan Commission",
+      "verified_from": "pdf_text_layer",
+      "targets": "chapter heading, numbered prose, names-and-dates table"
+    },
+    {
+      "query_id": "q25",
+      "query": "What tagline appears on the cover of the MoSPI annual report alongside GDP and CPI?",
+      "relevant_pages": [
+        "mospi_annual_report_2025_26:p1"
+      ],
+      "grounding": "DATA FOR DEVELOPMENT",
+      "verified_from": "patram_output",
+      "targets": "front cover: a full-bleed composite image with zero extractable characters"
+    },
+    {
+      "query_id": "q08",
+      "query": "What does the abbreviation C&QCD stand for in the ministry's list of abbreviations?",
+      "relevant_pages": [
+        "mospi_annual_report_2025_26:p152"
+      ],
+      "grounding": "Coordination & Quality Control Division",
+      "verified_from": "patram_output",
+      "targets": "no usable text layer: table text drawn as vector outlines"
+    },
+    {
+      "query_id": "q09",
+      "query": "What was the plan gross budgetary support for capacity development in the North-Eastern Region?",
+      "relevant_pages": [
+        "mospi_annual_report_2025_26:p156"
+      ],
+      "grounding": "North-Eastern Region",
+      "verified_from": "patram_output",
+      "targets": "no usable text layer, denser than p152; merged header cells"
+    },
+    {
+      "query_id": "q10",
+      "query": "On which page is the chart of patent applications listed in the list of charts?",
+      "relevant_pages": [
+        "esurvey_2025_26_chapters:p45"
+      ],
+      "grounding": "Patent Applications",
+      "verified_from": "pdf_text_layer",
+      "targets": "front matter in roman numerals pointing at arabic body pages"
+    },
+    {
+      "query_id": "q11",
+      "query": "What GVA growth rate do the First Advance Estimates place for FY26?",
+      "relevant_pages": [
+        "esurvey_2025_26_chapters:p60"
+      ],
+      "grounding": "GVA growth rate at 7.3 per cent",
+      "verified_from": "pdf_text_layer",
+      "targets": "prose with a banded table acting as two tables in one frame"
+    },
+    {
+      "query_id": "q12",
+      "query": "Which sectors accounted for over half of total capital expenditure through FY25?",
+      "relevant_pages": [
+        "esurvey_2025_26_chapters:p106"
+      ],
+      "grounding": "Road transport and highways",
+      "verified_from": "pdf_text_layer",
+      "targets": "the clean ordinary case: prose, small table, sub-heading"
+    },
+    {
+      "query_id": "q13",
+      "query": "What is the Scheme for Special Assistance to States for Capital Expenditure and when was it launched?",
+      "relevant_pages": [
+        "esurvey_2025_26_chapters:p113"
+      ],
+      "grounding": "SASCI",
+      "verified_from": "pdf_text_layer",
+      "targets": "a boxed case study set off from body text"
+    },
+    {
+      "query_id": "q14",
+      "query": "Where does India rank globally in AI skill penetration and with what score?",
+      "relevant_pages": [
+        "esurvey_2025_26_chapters:p222"
+      ],
+      "grounding": "AI skill penetration",
+      "verified_from": "pdf_text_layer",
+      "targets": "dual-axis chart, in-plot callouts, numbered endnotes"
+    },
+    {
+      "query_id": "q15",
+      "query": "Which department of the Government of India published the Economic Survey highlights?",
+      "relevant_pages": [
+        "esurvey_2025_26_infographics:p1"
+      ],
+      "grounding": "vkfFkZd dk;Z foHkkx",
+      "verified_from": "pdf_text_layer",
+      "targets": "bilingual cover; Hindi set in a legacy non-Unicode font",
+      "grounding_note": "The department's name in the cover's legacy non-Unicode Devanagari font. It is the byte-level form of the Hindi text, so it is unique to this page and is exactly what conventional extraction returns instead of readable Hindi."
+    },
+    {
+      "query_id": "q16",
+      "query": "What are the three drivers of growth covering capital accumulation, labour input and total factor productivity?",
+      "relevant_pages": [
+        "esurvey_2025_26_infographics:p5"
+      ],
+      "grounding": "TOTAL FACTOR PRODUCTIVITY",
+      "verified_from": "pdf_text_layer",
+      "targets": "stacked chart panels with rotated category labels"
+    },
+    {
+      "query_id": "q17",
+      "query": "What does the Trade Policy Activity Index show about trade restrictive and trade facilitating measures?",
+      "relevant_pages": [
+        "esurvey_2025_26_infographics:p12"
+      ],
+      "grounding": "Trade Policy Activity Index",
+      "verified_from": "pdf_text_layer",
+      "targets": "four chart panels of different kinds on one page"
+    },
+    {
+      "query_id": "q18",
+      "query": "How has finished steel production and consumption changed in million tonnes?",
+      "relevant_pages": [
+        "esurvey_2025_26_infographics:p26"
+      ],
+      "grounding": "Finished Steel",
+      "verified_from": "pdf_text_layer",
+      "targets": "the densest vector page; CAGR annotations and growth arrows"
+    },
+    {
+      "query_id": "q19",
+      "query": "How many gram panchayats were connected and how much optical fibre cable was laid under Bharat Net?",
+      "relevant_pages": [
+        "esurvey_2025_26_infographics:p30"
+      ],
+      "grounding": "Gram panchayats connected",
+      "verified_from": "pdf_text_layer",
+      "targets": "bar charts alongside two choropleth maps of India"
+    },
+    {
+      "query_id": "q20",
+      "query": "What was the per capita net national income at current prices in the 2011-12 series?",
+      "relevant_pages": [
+        "esurvey_2025_26_stat_appendix:p10"
+      ],
+      "grounding": "Per capita net national income",
+      "verified_from": "pdf_text_layer",
+      "targets": "three-level column header with a mid-table section label"
+    },
+    {
+      "query_id": "q21",
+      "query": "What was the gross area under sugarcane and cotton in million hectares?",
+      "relevant_pages": [
+        "esurvey_2025_26_stat_appendix:p47"
+      ],
+      "grounding": "Jute and Mesta",
+      "verified_from": "pdf_text_layer",
+      "targets": "eleven numeric columns with nine symbol-keyed footnotes"
+    },
+    {
+      "query_id": "q22",
+      "query": "What was the net current account balance under Balance of Payments Manual 6?",
+      "relevant_pages": [
+        "esurvey_2025_26_stat_appendix:p115"
+      ],
+      "grounding": "Balance of Payments Manual",
+      "verified_from": "pdf_text_layer",
+      "targets": "sideways-typeset table on an unrotated page; the known failure case"
+    },
+    {
+      "query_id": "q23",
+      "query": "What were India's exports to regions and countries including the Cayman Islands?",
+      "relevant_pages": [
+        "esurvey_2025_26_stat_appendix:p151"
+      ],
+      "grounding": "Exports to: Regions and Countries",
+      "verified_from": "pdf_text_layer",
+      "targets": "second sideways table; collapsed multi-level header"
+    },
+    {
+      "query_id": "q24",
+      "query": "What is the under-five mortality rate per 1000 livebirths in Bihar and Assam according to NFHS-5?",
+      "relevant_pages": [
+        "esurvey_2025_26_stat_appendix:p205"
+      ],
+      "grounding": "Under Five Mortality Rates",
+      "verified_from": "pdf_text_layer",
+      "targets": "upright control page from the same document"
+    }
+  ]
+}
