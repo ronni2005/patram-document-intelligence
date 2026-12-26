@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Model weights
+*.safetensors
+*.gguf
+
+# Source PDFs. None of the four publishers grants redistribution in writing, so the
+# documents stay local and are fetched with scripts/fetch_dataset.py. See data/manifest.json.
+data/raw/

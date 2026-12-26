@@ -1,0 +1,7 @@
+# Store and check out text files with LF so recorded SHA-256 hashes match on Windows.
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

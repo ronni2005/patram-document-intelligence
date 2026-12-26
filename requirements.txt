@@ -1,0 +1,3 @@
+# Local (CPU) environment. PATRAM inference dependencies are pinned in the Colab notebook.
+PyMuPDF==2.3    # Pipeline A: digital PDF text extraction; PDF inspection in src/inspect_pdf.py
+pytest==9.2.0   # tests

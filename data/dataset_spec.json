@@ -1,0 +1,236 @@
+{
+  "_comment": "Curated half of the dataset manifest: source URLs, licensing evidence and the reason each page range was chosen. Measured values (page counts, hashes, structural features) are NOT stored here; build_manifest.py reads them from the PDFs and writes data/manifest.json.",
+  "documents": [
+    {
+      "document_id": "pmusha_guidelines",
+      "title": "PM-USHA (Pradhan Mantri Uchchatar Shiksha Abhiyan) Final Guidelines",
+      "publisher": "Department of Higher Education, Ministry of Education, Government of India",
+      "source_url": "https://pmusha.education.gov.in/pm-usha/assets/docs/PM%20USHA%20Final%20Guidelines.pdf",
+      "source_page": "https://pmusha.education.gov.in/",
+      "local_path": "data/raw/pmusha/pmusha_guidelines.pdf",
+      "publication_year": 2023,
+      "publication_year_evidence": "PDF creationDate D:20230704063744+00'00'. The document itself carries no printed date.",
+      "document_type": "government_scheme_guidelines",
+      "printed_page_offset": -1,
+      "printed_page_note": "Printed folio = PDF page - 1 (PDF page 3 is printed 'Page 2'). Verified on PDF pages 3, 8, 21, 30, 41.",
+      "licence_status": "no explicit licence or copyright notice found",
+      "licence_evidence": "The PDF contains no copyright, licence or reproduction statement on its front or back matter (searched for 'copyright', '(c)', 'all rights reserved', 'reproduc', 'permission', 'licence', 'GODL'). pmusha.education.gov.in is a client-rendered app whose footer text could not be retrieved with a plain HTTP request, and https://www.education.gov.in/copyright-policy returned HTTP 403 to an automated request. No reuse grant was therefore located.",
+      "redistribution_permission": "unclear",
+      "git_tracked": false,
+      "selected_pages": [
+        {
+          "pdf_pages": [3],
+          "printed_pages": ["2"],
+          "reason": "Table of contents: a 3-column ruled table whose cells wrap over several lines. Tests whether the reader keeps chapter title and page number on the same row, and gives a document-internal index to check retrieved citations against."
+        },
+        {
+          "pdf_pages": [21],
+          "printed_pages": ["20"],
+          "reason": "A 4-column table whose first column has row-header cells ('Outcomes', 'Outputs') merged across several rows, and whose last three columns are entirely empty. Merged cells and blank cells are the two table cases most likely to break a linear reading order."
+        },
+        {
+          "pdf_pages": [30],
+          "printed_pages": ["29"],
+          "reason": "Two separate ruled tables on one page, separated by a lettered sub-heading and a definition list with roman-numeral items. Tests whether two tables on one page stay distinct rather than merging into one block."
+        },
+        {
+          "pdf_pages": [41],
+          "printed_pages": ["40"],
+          "reason": "Three small weight tables with near-identical column headers ('S. No. / Indicator / Weights'), under lettered sub-headings A, B, C. Near-duplicate tables on one page are a direct test of whether retrieval can tell them apart and attribute a figure to the right one."
+        }
+      ]
+    },
+    {
+      "document_id": "mospi_annual_report_2025_26",
+      "title": "MoSPI Annual Report 2025-26 (English)",
+      "publisher": "Ministry of Statistics and Programme Implementation, Government of India",
+      "source_url": "https://www.mospi.gov.in/uploads/publications_reports/publications_reports1780639521826_07b8c57c-dff9-4c75-a7fb-d28c10dd1c75_MoSPI_Annual_Report_English_2025-26.pdf",
+      "source_page": "https://www.mospi.gov.in/",
+      "local_path": "data/raw/mospi/mospi_annual_report_2025_26.pdf",
+      "publication_year": 2026,
+      "publication_year_evidence": "Title printed on the cover and in the running header of every page: 'Annual Report 2025-26'. Content references data up to November 2025 and NSC membership 'as on 31 March 2026'.",
+      "document_type": "government_annual_report",
+      "printed_page_offset": -5,
+      "printed_page_note": "Printed folio = PDF page - 5 (PDF page 19 is printed 14). Verified on PDF pages 19, 33, 120, 152, 156. Front matter (PDF pages 1-5) carries no folio.",
+      "licence_status": "no explicit licence or copyright notice found",
+      "licence_evidence": "The PDF contains no copyright, licence or reproduction statement on its front or back matter. www.mospi.gov.in is a single-page JavaScript application: /terms-conditions, /copyright-policy and /website-policies all return the same 3,326-byte shell with no policy text to a plain HTTP request. No reuse grant was located.",
+      "redistribution_permission": "unclear",
+      "git_tracked": false,
+      "selected_pages": [
+        {
+          "pdf_pages": [1],
+          "printed_pages": [null],
+          "reason": "Front cover: a full-bleed composite image with zero extractable characters. The only genuinely image-only page in the five documents, so it is the control case for 'conventional extraction returns nothing, the model must read pixels'."
+        },
+        {
+          "pdf_pages": [19],
+          "printed_pages": ["14"],
+          "reason": "Two stacked GVA statements with two-level column headers ('Percentage Change Over Previous Year' spanning two year columns) and hierarchical indented row labels (1 / 1.1 / 1.2). Nested headers plus row hierarchy is the hardest ordinary table shape in the collection."
+        },
+        {
+          "pdf_pages": [33],
+          "printed_pages": ["28"],
+          "reason": "Numbered prose paragraphs, then a line chart that carries its own data table printed beneath the axis. The same numbers exist as a chart and as a table on one page, which separates 'can read a chart' from 'read the table instead'."
+        },
+        {
+          "pdf_pages": [120],
+          "printed_pages": ["115"],
+          "reason": "Chapter heading, numbered prose, a names-and-dates table, and a roman-numeral list, in one column. A mixed-element page with no charts, as a counterweight to the chart-heavy selections."
+        },
+        {
+          "pdf_pages": [152],
+          "printed_pages": ["147"],
+          "reason": "Annexure IIC. The table is visually complete but its text is drawn as vector outlines: PyMuPDF extracts 37 characters (header and folio only) from 515 drawing operations. Conventional extraction fails on a page a human reads easily."
+        },
+        {
+          "pdf_pages": [156],
+          "printed_pages": ["151"],
+          "reason": "Annexure IIIB. The same vector-outlined failure mode as PDF page 152 but denser (820 drawing operations, 38 extractable characters). Two instances let us check the effect is systematic rather than one damaged page."
+        }
+      ]
+    },
+    {
+      "document_id": "esurvey_2025_26_chapters",
+      "title": "Economic Survey 2025-26, complete chapter volume",
+      "publisher": "Department of Economic Affairs, Ministry of Finance, Government of India",
+      "source_url": "https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf",
+      "source_page": "https://www.indiabudget.gov.in/economicsurvey/",
+      "local_path": "data/raw/esurvey/echapter.pdf",
+      "publication_year": 2026,
+      "publication_year_evidence": "Title printed on the cover: 'Economic Survey 2025-26'. Linked from the Economic Survey 2025-26 section of indiabudget.gov.in.",
+      "document_type": "government_economic_report",
+      "printed_page_offset": -51,
+      "printed_page_note": "Body pages: printed folio = PDF page - 51 (PDF page 60 is printed 9; PDF 106 is 55; PDF 222 is 171). Front matter uses lower-case roman numerals instead (PDF page 45 is printed 'xliv'), so the offset does not apply there.",
+      "licence_status": "no explicit licence or copyright notice found",
+      "licence_evidence": "https://www.indiabudget.gov.in/economicsurvey/termsofuse.php was retrieved in full (HTTP 200). It is a disclaimer about accuracy, liability, governing law and external links only; it neither grants reuse nor reserves rights, and does not mention copyright, reproduction or GODL-India. The PDF itself carries no copyright notice.",
+      "redistribution_permission": "unclear",
+      "git_tracked": false,
+      "selected_pages": [
+        {
+          "pdf_pages": [45],
+          "printed_pages": ["xliv"],
+          "reason": "Front-matter 'List of Charts': a long two-column reference table numbered in roman numerals while pointing at arabic body pages. Chosen specifically to test page-level citation under a second numbering scheme in the same file."
+        },
+        {
+          "pdf_pages": [60],
+          "printed_pages": ["9"],
+          "reason": "Running prose followed by Table I.2a, which has banded section rows ('Production Approach (Supply Side)' / 'Expenditure Components (Demand Side)') acting as in-table headings over indented sub-rows. Tests reading a table that is really two tables sharing a frame."
+        },
+        {
+          "pdf_pages": [106],
+          "printed_pages": ["55"],
+          "reason": "Prose, then a small well-formed table with a spanning unit header, then a sub-heading and more prose. The clean, ordinary case: a baseline against which the harder table pages are scored."
+        },
+        {
+          "pdf_pages": [113],
+          "printed_pages": ["62"],
+          "reason": "Contains 'Box II.6', a boxed case study set off from the body text. Boxes are a distinct structural element that is neither heading, paragraph nor table, and they are a common source of reading-order errors."
+        },
+        {
+          "pdf_pages": [222],
+          "printed_pages": ["171"],
+          "reason": "Numbered prose, a dual-axis line chart (Chart IV.11) with left and right scales, in-plot callout values and a source note, plus five numbered endnotes in a smaller font at the foot. Tests chart reading and whether footnotes are kept separate from body text."
+        }
+      ]
+    },
+    {
+      "document_id": "esurvey_2025_26_infographics",
+      "title": "Economic Survey 2025-26 Highlights (Infographics, English)",
+      "publisher": "Department of Economic Affairs, Ministry of Finance, Government of India",
+      "source_url": "https://www.indiabudget.gov.in/economicsurvey/doc/Infographics%20English.pdf",
+      "source_page": "https://www.indiabudget.gov.in/economicsurvey/",
+      "local_path": "data/raw/esurvey/es_infographics_en.pdf",
+      "publication_year": 2026,
+      "publication_year_evidence": "Cover reads 'Economic Survey 2025-26'; page 2 describes itself as the Highlights document of the Economic Survey 2025-26.",
+      "document_type": "government_infographic_summary",
+      "printed_page_offset": -1,
+      "printed_page_note": "Printed folio = PDF page - 1 (PDF page 5 is printed 4; PDF 12 is 11; PDF 30 is 29). Verified across PDF pages 4-45.",
+      "licence_status": "no explicit licence or copyright notice found",
+      "licence_evidence": "Same source and terms as the chapter volume: indiabudget.gov.in/economicsurvey/termsofuse.php grants no reuse and reserves no rights. The PDF's only rights-adjacent sentence is a cartographic disclaimer on the cover ('Map on the front cover page is a creative representation and is not to scale'), which says nothing about reproduction.",
+      "redistribution_permission": "unclear",
+      "git_tracked": false,
+      "selected_pages": [
+        {
+          "pdf_pages": [1],
+          "printed_pages": [null],
+          "reason": "Bilingual cover. The Hindi text is set in a legacy non-Unicode Devanagari font, so byte-level extraction yields mojibake ('vkfFkZd dk;Z foHkkx' for 'आर्थिक कार्य विभाग') while the rendered glyphs are plainly readable. Directly relevant to the project's Indian-language research question, and a case conventional extraction cannot recover from."
+        },
+        {
+          "pdf_pages": [5],
+          "printed_pages": ["4"],
+          "reason": "Three stacked panels: a grouped bar chart with vertically rotated category labels, a second grouped bar chart with a legend, and a non-chart flow diagram built from icons and coloured blocks. Half the text lines on this page are rotated 90 degrees."
+        },
+        {
+          "pdf_pages": [12],
+          "printed_pages": ["11"],
+          "reason": "Four chart panels of different kinds on one page: a multi-series line chart with annotated event bands, a slope chart, and two dumbbell charts with per-point value labels. Tests whether distinct figures on a dense page are separated rather than merged."
+        },
+        {
+          "pdf_pages": [26],
+          "printed_pages": ["25"],
+          "reason": "The densest vector page in the document (160 drawing operations, 34 images): several bar and column charts with CAGR annotations and in-plot growth arrows. Stress case for figure-level segmentation."
+        },
+        {
+          "pdf_pages": [30],
+          "printed_pages": ["29"],
+          "reason": "Bar charts alongside two choropleth maps of India with a legend and a callout box. Maps are a figure type absent from every other selected page, and are a known weak spot for document VLMs."
+        }
+      ]
+    },
+    {
+      "document_id": "esurvey_2025_26_stat_appendix",
+      "title": "Economic Survey 2025-26, Statistical Appendix (English)",
+      "publisher": "Department of Economic Affairs, Ministry of Finance, Government of India",
+      "source_url": "https://www.indiabudget.gov.in/economicsurvey/doc/Statistical-Appendix-in-English.pdf",
+      "source_page": "https://www.indiabudget.gov.in/economicsurvey/",
+      "local_path": "data/raw/esurvey/es_stat_appendix_en.pdf",
+      "publication_year": 2026,
+      "publication_year_evidence": "Cover reads 'Economic Survey 2025-26 Statistical Appendix'; the running header repeats it on every page.",
+      "document_type": "government_statistical_appendix",
+      "printed_page_offset": -7,
+      "printed_page_note": "Printed folio = PDF page - 7 (PDF page 10 is printed 3; PDF 47 is 40; PDF 115 is 108; PDF 151 is 144; PDF 205 is 198). Verified on all five selected pages.",
+      "licence_status": "no explicit licence or copyright notice found",
+      "licence_evidence": "Same source and terms as the chapter volume: indiabudget.gov.in/economicsurvey/termsofuse.php grants no reuse and reserves no rights. The PDF carries no copyright notice.",
+      "redistribution_permission": "unclear",
+      "git_tracked": false,
+      "selected_pages": [
+        {
+          "pdf_pages": [10],
+          "printed_pages": ["3"],
+          "reason": "Table 1.1, with a three-level column header (measure group over 'Current prices'/'Constant prices' over a numbered column index row) and a mid-table section label '2011-12 Series'. The deepest header nesting in the collection."
+        },
+        {
+          "pdf_pages": [47],
+          "printed_pages": ["40"],
+          "reason": "Table 1.16: eleven numeric columns, indented commodity sub-rows, and nine footnotes keyed by symbols (a, b, ^, $, *, #) that bind to specific cells. Tests whether footnote markers survive and stay attached to the right row."
+        },
+        {
+          "pdf_pages": [115],
+          "printed_pages": ["108"],
+          "reason": "Balance of Payments table, typeset sideways: every text line is rotated 90 degrees although the page's own /Rotate is 0, with roughly 25 numeric columns and a 'Contd....' continuation marker. The hardest layout in the collection."
+        },
+        {
+          "pdf_pages": [151],
+          "printed_pages": ["144"],
+          "reason": "Table 6.4 (B), Exports to: Regions and Countries. A second sideways-typeset table, also carrying a 'Contd....' continuation marker. Confirms the rotated-table result is reproducible rather than specific to one table."
+        },
+        {
+          "pdf_pages": [205],
+          "printed_pages": ["198"],
+          "reason": "Table 8.14, Under Five Mortality Rates across states, upright, with a source line and notes beneath including a jurisdiction caveat about Jammu & Kashmir and Ladakh. Provides an upright control page from the same document to isolate the effect of rotation."
+        }
+      ]
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "document_id": "rbi_annual_report_2025_26",
+      "title": "RBI Annual Report 2025-26",
+      "publisher": "Reserve Bank of India",
+      "source_page": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx",
+      "source_url": "https://rbidocs.rbi.org.in/rdocs/AnnualReport/PDFs/0AR29052026F5B979AF274E445ABB1593EB226906335.PDF",
+      "status": "not_downloaded",
+      "reason": "The index page at rbi.org.in was retrieved successfully and the Annual Report 2025-26 full-report link (published 29 May 2026, listed as 9,009 kb) was located. Requesting that PDF from rbidocs.rbi.org.in returned a 45,151-byte F5/TSPD JavaScript bot-protection challenge with Content-Type text/html instead of the file. Solving that challenge would mean circumventing an access control, so the download was not attempted further. The file must be fetched manually in a browser."
+    }
+  ]
+}

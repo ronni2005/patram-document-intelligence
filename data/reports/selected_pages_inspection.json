@@ -1,0 +1,771 @@
+{
+  "data/raw/pmusha/pmusha_guidelines.pdf": {
+    "path": "data/raw/pmusha/pmusha_guidelines.pdf",
+    "file_bytes": 1595607,
+    "sha256": "1940710821fea9d79b21a8e4d0d8e64743d06dcf1ef22912d523aeb1657916d0",
+    "pdf_version": "PDF-1.5",
+    "total_pages": 49,
+    "is_encrypted": false,
+    "metadata": {
+      "format": "PDF 1.5",
+      "author": "dell",
+      "creator": "Microsoft® Word 2016",
+      "producer": "www.ilovepdf.com",
+      "creationDate": "D:20230704063744+00'00'",
+      "modDate": "D:20230704063744Z"
+    },
+    "pages": [
+      {
+        "page_number": 3,
+        "width": 595.2,
+        "height": 841.9,
+        "chars": 680,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 169,
+        "has_chart_like_graphics": true,
+        "heading_lines": 20,
+        "list_lines": 0,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 21,
+        "width": 595.2,
+        "height": 841.9,
+        "chars": 1250,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 118,
+        "has_chart_like_graphics": true,
+        "heading_lines": 25,
+        "list_lines": 2,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "lists",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 30,
+        "width": 595.2,
+        "height": 841.9,
+        "chars": 1781,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 2,
+        "vector_drawings": 154,
+        "has_chart_like_graphics": true,
+        "heading_lines": 18,
+        "list_lines": 7,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "lists",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 41,
+        "width": 595.2,
+        "height": 841.9,
+        "chars": 1581,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 3,
+        "vector_drawings": 178,
+        "has_chart_like_graphics": true,
+        "heading_lines": 17,
+        "list_lines": 5,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "lists",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      }
+    ],
+    "summary": {
+      "searchable_or_scanned": "searchable",
+      "pages_measured": 4,
+      "pages_with_text": 4,
+      "pages_looking_scanned": 0,
+      "structural_features": [
+        "headings",
+        "tables",
+        "charts",
+        "lists",
+        "multi_column"
+      ]
+    }
+  },
+  "data/raw/mospi/mospi_annual_report_2025_26.pdf": {
+    "path": "data/raw/mospi/mospi_annual_report_2025_26.pdf",
+    "file_bytes": 27534008,
+    "sha256": "4e7ac955d1db4f1895623ddb2f55baae4afea8915183647d9cdd25652834a368",
+    "pdf_version": "PDF-1.7\r%âãÏÓ",
+    "total_pages": 163,
+    "is_encrypted": false,
+    "metadata": {
+      "format": "PDF 1.7",
+      "author": "DADA",
+      "creator": "CorelDRAW 2018",
+      "producer": "Corel PDF Engine Version 20.0.0.633",
+      "creationDate": "D:20260223190447+05'30'",
+      "modDate": "D:20260225165313+05'30'"
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "width": 595.3,
+        "height": 841.9,
+        "chars": 0,
+        "has_text": false,
+        "image_count": 43,
+        "largest_image_coverage": 0.992,
+        "looks_scanned": true,
+        "tables": 0,
+        "vector_drawings": 582,
+        "has_chart_like_graphics": false,
+        "heading_lines": 0,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "scanned_page",
+          "no_text_layer"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 19,
+        "width": 595.3,
+        "height": 841.9,
+        "chars": 2332,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 2,
+        "vector_drawings": 29,
+        "has_chart_like_graphics": true,
+        "heading_lines": 40,
+        "list_lines": 6,
+        "columns": 3,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "lists",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 33,
+        "width": 595.3,
+        "height": 841.9,
+        "chars": 1704,
+        "has_text": true,
+        "image_count": 4,
+        "largest_image_coverage": 0.101,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 111,
+        "has_chart_like_graphics": true,
+        "heading_lines": 9,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "charts",
+          "images"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 120,
+        "width": 595.3,
+        "height": 841.9,
+        "chars": 2421,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 87,
+        "has_chart_like_graphics": true,
+        "heading_lines": 13,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 152,
+        "width": 595.3,
+        "height": 841.9,
+        "chars": 37,
+        "has_text": false,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 515,
+        "has_chart_like_graphics": true,
+        "heading_lines": 1,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "charts",
+          "no_text_layer"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 156,
+        "width": 595.3,
+        "height": 841.9,
+        "chars": 38,
+        "has_text": false,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 820,
+        "has_chart_like_graphics": true,
+        "heading_lines": 1,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "charts",
+          "no_text_layer"
+        ],
+        "has_sideways_text": false
+      }
+    ],
+    "summary": {
+      "searchable_or_scanned": "mixed",
+      "pages_measured": 6,
+      "pages_with_text": 3,
+      "pages_looking_scanned": 1,
+      "structural_features": [
+        "headings",
+        "tables",
+        "charts",
+        "images",
+        "lists",
+        "multi_column",
+        "scanned_page",
+        "no_text_layer"
+      ]
+    }
+  },
+  "data/raw/esurvey/echapter.pdf": {
+    "path": "data/raw/esurvey/echapter.pdf",
+    "file_bytes": 24855069,
+    "sha256": "02650dded98f481c54c2b76690a4286c19e2bcaf0cb8c8df2d2b19ecebbec9d7",
+    "pdf_version": "PDF-1.6",
+    "total_pages": 740,
+    "is_encrypted": false,
+    "metadata": {
+      "format": "PDF 1.6",
+      "producer": "iLovePDF",
+      "modDate": "D:20260130055527Z"
+    },
+    "pages": [
+      {
+        "page_number": 45,
+        "width": 593.0,
+        "height": 809.0,
+        "chars": 2208,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 0,
+        "has_chart_like_graphics": false,
+        "heading_lines": 0,
+        "list_lines": 0,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "tables",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 60,
+        "width": 593.0,
+        "height": 809.0,
+        "chars": 1823,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 224,
+        "has_chart_like_graphics": true,
+        "heading_lines": 2,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 106,
+        "width": 593.0,
+        "height": 809.0,
+        "chars": 1502,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 102,
+        "has_chart_like_graphics": true,
+        "heading_lines": 3,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 113,
+        "width": 593.0,
+        "height": 809.0,
+        "chars": 2459,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 93,
+        "has_chart_like_graphics": true,
+        "heading_lines": 2,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 222,
+        "width": 593.0,
+        "height": 809.0,
+        "chars": 2324,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 32,
+        "has_chart_like_graphics": true,
+        "heading_lines": 2,
+        "list_lines": 0,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.028,
+        "features": [
+          "headings",
+          "charts",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      }
+    ],
+    "summary": {
+      "searchable_or_scanned": "searchable",
+      "pages_measured": 5,
+      "pages_with_text": 5,
+      "pages_looking_scanned": 0,
+      "structural_features": [
+        "headings",
+        "tables",
+        "charts",
+        "multi_column"
+      ]
+    }
+  },
+  "data/raw/esurvey/es_infographics_en.pdf": {
+    "path": "data/raw/esurvey/es_infographics_en.pdf",
+    "file_bytes": 13173154,
+    "sha256": "84159d1e996310f86b94201565e7cfcc533ec9524e55c059942268501a186ebf",
+    "pdf_version": "PDF-1.3",
+    "total_pages": 45,
+    "is_encrypted": false,
+    "metadata": {
+      "format": "PDF 1.3",
+      "producer": "PyPDF2"
+    },
+    "pages": [
+      {
+        "page_number": 1,
+        "width": 1266.0,
+        "height": 906.0,
+        "chars": 187,
+        "has_text": true,
+        "image_count": 6,
+        "largest_image_coverage": 0.462,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 25,
+        "has_chart_like_graphics": true,
+        "heading_lines": 6,
+        "list_lines": 0,
+        "columns": 3,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "charts",
+          "images",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 5,
+        "width": 630.0,
+        "height": 828.0,
+        "chars": 860,
+        "has_text": true,
+        "image_count": 42,
+        "largest_image_coverage": 0.059,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 54,
+        "has_chart_like_graphics": true,
+        "heading_lines": 22,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.5,
+        "features": [
+          "headings",
+          "charts",
+          "images"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 12,
+        "width": 630.0,
+        "height": 828.0,
+        "chars": 1293,
+        "has_text": true,
+        "image_count": 10,
+        "largest_image_coverage": 0.073,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 106,
+        "has_chart_like_graphics": true,
+        "heading_lines": 8,
+        "list_lines": 2,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.273,
+        "features": [
+          "headings",
+          "charts",
+          "images",
+          "lists"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 26,
+        "width": 630.0,
+        "height": 828.0,
+        "chars": 1252,
+        "has_text": true,
+        "image_count": 34,
+        "largest_image_coverage": 0.059,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 160,
+        "has_chart_like_graphics": true,
+        "heading_lines": 10,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.061,
+        "features": [
+          "headings",
+          "charts",
+          "images"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 30,
+        "width": 630.0,
+        "height": 828.0,
+        "chars": 1215,
+        "has_text": true,
+        "image_count": 13,
+        "largest_image_coverage": 0.105,
+        "looks_scanned": false,
+        "tables": 0,
+        "vector_drawings": 138,
+        "has_chart_like_graphics": true,
+        "heading_lines": 29,
+        "list_lines": 0,
+        "columns": 1,
+        "rotation": 0,
+        "sideways_text_share": 0.044,
+        "features": [
+          "headings",
+          "charts",
+          "images"
+        ],
+        "has_sideways_text": false
+      }
+    ],
+    "summary": {
+      "searchable_or_scanned": "searchable",
+      "pages_measured": 5,
+      "pages_with_text": 5,
+      "pages_looking_scanned": 0,
+      "structural_features": [
+        "headings",
+        "charts",
+        "images",
+        "lists",
+        "multi_column"
+      ]
+    }
+  },
+  "data/raw/esurvey/es_stat_appendix_en.pdf": {
+    "path": "data/raw/esurvey/es_stat_appendix_en.pdf",
+    "file_bytes": 8278388,
+    "sha256": "1c71228fc701f5e80166995e08712f607d95a703993e64ccc7c85e7a837cbb95",
+    "pdf_version": "PDF-1.6\r%âãÏÓ",
+    "total_pages": 233,
+    "is_encrypted": false,
+    "metadata": {
+      "format": "PDF 1.6",
+      "creator": "Adobe InDesign CS6 (Windows)",
+      "producer": "Adobe PDF Library 10.0.1",
+      "creationDate": "D:20260120123133+05'30'",
+      "modDate": "D:20260128162204+05'30'"
+    },
+    "pages": [
+      {
+        "page_number": 10,
+        "width": 611.0,
+        "height": 845.0,
+        "chars": 1369,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 65,
+        "has_chart_like_graphics": true,
+        "heading_lines": 29,
+        "list_lines": 0,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 47,
+        "width": 611.0,
+        "height": 845.0,
+        "chars": 1307,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 58,
+        "has_chart_like_graphics": true,
+        "heading_lines": 19,
+        "list_lines": 1,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "lists",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      },
+      {
+        "page_number": 115,
+        "width": 611.0,
+        "height": 845.0,
+        "chars": 2279,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 85,
+        "has_chart_like_graphics": true,
+        "heading_lines": 36,
+        "list_lines": 0,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.997,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "multi_column",
+          "sideways_text"
+        ],
+        "has_sideways_text": true
+      },
+      {
+        "page_number": 151,
+        "width": 611.0,
+        "height": 845.0,
+        "chars": 1990,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 74,
+        "has_chart_like_graphics": true,
+        "heading_lines": 58,
+        "list_lines": 22,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.997,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "lists",
+          "multi_column",
+          "sideways_text"
+        ],
+        "has_sideways_text": true
+      },
+      {
+        "page_number": 205,
+        "width": 611.0,
+        "height": 845.0,
+        "chars": 1387,
+        "has_text": true,
+        "image_count": 0,
+        "largest_image_coverage": 0.0,
+        "looks_scanned": false,
+        "tables": 1,
+        "vector_drawings": 33,
+        "has_chart_like_graphics": true,
+        "heading_lines": 8,
+        "list_lines": 1,
+        "columns": 2,
+        "rotation": 0,
+        "sideways_text_share": 0.0,
+        "features": [
+          "headings",
+          "tables",
+          "charts",
+          "lists",
+          "multi_column"
+        ],
+        "has_sideways_text": false
+      }
+    ],
+    "summary": {
+      "searchable_or_scanned": "searchable",
+      "pages_measured": 5,
+      "pages_with_text": 5,
+      "pages_looking_scanned": 0,
+      "structural_features": [
+        "headings",
+        "tables",
+        "charts",
+        "lists",
+        "multi_column",
+        "sideways_text"
+      ]
+    }
+  }
+}
