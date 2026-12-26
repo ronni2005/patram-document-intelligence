@@ -1,7 +1,8 @@
 # Project Progress
 
 ## Current Status
-Dataset built. PATRAM batch inference notebook created; not yet run.
+PATRAM inference milestone closed: dataset, batch inference and initial output quality
+verification complete. Retrieval experiments not started.
 
 ## Completed
 - [x] Created public GitHub repository.
@@ -13,6 +14,9 @@ Dataset built. PATRAM batch inference notebook created; not yet run.
 - [x] E1: representation comparison (structural only).
 - [x] Evaluation dataset built: 5 documents, 25 selected pages (`data/manifest.json`).
 - [x] Created `03_patram_batch.ipynb` (Colab T4 batch inference over the 25 pages).
+- [x] PATRAM smoke test on 3 pages, inspected by hand (2026-12-26).
+- [x] **PATRAM inference on all 25 pages: 25/25 complete, 0 failures, 55.0 min** (2026-12-26).
+- [x] Initial output quality verification: 5 pages inspected against their source (2026-12-26).
 - [ ] Finalized system architecture.
 - [ ] Implemented baseline pipeline.
 - [ ] Conducted experiments.
@@ -20,18 +24,45 @@ Dataset built. PATRAM batch inference notebook created; not yet run.
 - [ ] Prepared final submission.
 
 ## Current Task
-PATRAM batch inference over the 25 selected pages.
+PATRAM batch inference over the 25 selected pages — **complete**.
 
 | Step | Status |
 |---|---|
 | `03_patram_batch.ipynb` created | Done (2026-12-26) |
 | Notebook logic verified | Partly: every non-GPU path dry-run locally with a stubbed `infer_page` (manifest to task list, 150 dpi rendering, incremental save, resume, stale detection, failure log, approval gate, summary, `parse_page` round-trip). The model-loading and `generate` cells have **not** been executed. |
-| Smoke test (3 pages) | **Pending** — not run |
-| Full run (25 pages) | **Not started** |
+| Smoke test (3 pages) | **Done (2026-12-26)** — 3/3 pages produced output. Findings in `EXPERIMENT_LOG.md`. |
+| Full run (25 pages) | **Done (2026-12-26)** — 25/25 pages, 0 failures, 0 token-limit hits, 55.0 min. Archive verified against the manifest. |
+
+Smoke-test outcome, as inspected by the project owner against the page images:
+
+| Page | Outcome |
+|---|---|
+| `pmusha_guidelines` p3 (ruled TOC table) | Read correctly; minor spacing errors only |
+| `esurvey_2025_26_stat_appendix` p115 (Balance of Payments, sideways) | Text read, but **row alignment breaks in the bottom five rows and a phantom trailing row is emitted**; header reads `(USS million)` for `(US$ million)` |
+| `mospi_annual_report_2025_26` p152 (vector-outline text) | Read correctly — PATRAM recovers a page conventional extraction cannot |
+
+These are visual judgements, not computed metrics. No WER/CER was scored on these pages.
+The p115 output is **retained unchanged** and recorded as a known table-structure limitation.
 
 ## Next Stage
-Run the smoke test in Colab, inspect the three outputs by hand, then the remaining pages.
-E2 (chunking strategy comparison) follows once page outputs exist.
+Retrieval experiments comparing structured and flattened document representations, over the 25
+page outputs. E2 (chunking strategy comparison) follows.
+
+### Inference output inventory (2026-12-26)
+
+`patram_pages.zip`, 52 files, verified complete against `data/manifest.json`:
+
+| Document | Pages | Mean s/page | Mean new tokens |
+|---|---|---|---|
+| `pmusha_guidelines` | 4/4 | 81.5 | 372 |
+| `mospi_annual_report_2025_26` | 6/6 | 136.0 | 674 |
+| `esurvey_2025_26_chapters` | 5/5 | 128.1 | 639 |
+| `esurvey_2025_26_infographics` | 5/5 | 74.1 | 336 |
+| `esurvey_2025_26_stat_appendix` | 5/5 | 229.2 | 1,172 |
+| **Total** | **25/25** | **132.0** | **638** |
+
+All 25 outputs parse cleanly through `src.parse.parse_page` into validated `Page` objects
+(118 paragraphs, 56 headings, 30 tables, 7 lists). Details in `EXPERIMENT_LOG.md`.
 
 ## Roadmap
 Part A (research) runs in parallel with Part B (building the system from its findings).
@@ -52,9 +83,31 @@ Part B: multi-document ingestion, PATRAM processing, structured storage and inde
 ## Open Items
 - Conventional text extraction baseline (planned for E1, not run).
 - Downstream retrieval evaluation of representations.
-- `data/`, `src/` and `scripts/` are untracked. `03_patram_batch.ipynb` clones the repository
-  in Colab to get `data/manifest.json` and `scripts/fetch_dataset.py`, so they must be pushed
-  before the notebook can run. Cell 5 asserts this and stops with a message.
+- **20 of the 25 pages have not been compared against their source.** Five were inspected;
+  the rest are unverified for reading accuracy.
+- **Undecided: whether the 25 page outputs are committed to the public repository.** They are
+  close transcriptions of documents whose `redistribution_permission` is recorded as `unclear`,
+  which is why `data/raw/` is gitignored. Reproducibility argues for committing them; the
+  licensing position argues against. Not yet decided, so `patram_pages.zip` is untracked.
+- **Known PATRAM limitations (verified by visual inspection, 2026-12-26):**
+  1. *Multi-level column headers collapse* — two observations (`stat_appendix` p115/printed 108 and
+     p151/printed 144). A 13-column three-level header became a 9-column single-row header.
+  2. *Row alignment can fail on wide rotated tables, producing a phantom row* — one observation
+     (p115/108). **Did not reproduce on p151/144**, whose 20 data rows came out correctly aligned.
+  3. *Chart data is flattened* (`infographics` p30/29) into row-per-period tables with empty
+     headers; series context, legends and map scales lost or partial.
+  4. *Margin and continuation markers may be dropped* — `Contd....` omitted on p151/144.
+  5. *Occasional character-level slips in unit headers* — `(US$ million)` read as `(USS million)`
+     on p115/108.
+- **Successful inference is not accurate interpretation.** 25/25 completion with zero failures
+  describes the pipeline, not reading quality. Of five pages inspected: two good, two partial, one
+  structurally poor. The two figures must never be reported as if one implied the other.
+- **Parser warnings are a screening signal, not a verdict.** `table rows have different numbers of
+  cells` fired on p115, p151 and p30; on two of the three the data rows were actually fine.
+- `pmusha.education.gov.in` serves a chain terminating at ISRG Root YR, which Colab's CA bundle
+  does not carry, so `fetch_dataset.py` cannot download that PDF in Colab
+  (`CERTIFICATE_VERIFY_FAILED`). Worked around by uploading the hash-verified local copy through
+  the notebook's `# 5b` fallback. Certificate verification was not disabled.
 
 ## Implementation decisions (03_patram_batch.ipynb)
 - Reuses E0's load configuration unchanged: 8-bit bitsandbytes with
