@@ -16,3 +16,18 @@ venv/
 # Source PDFs. None of the four publishers grants redistribution in writing, so the
 # documents stay local and are fetched with scripts/fetch_dataset.py. See data/manifest.json.
 data/raw/
+
+# Generated PATRAM inference outputs (03_patram_batch.ipynb). The page transcriptions are close
+# copies of documents whose redistribution_permission is recorded as "unclear", the same reason
+# data/raw/ is excluded, and every file here is reproducible from the notebook. Kept local.
+#
+# These rules are deliberately narrow. Do NOT broaden them to *.json, *.jsonl or *.md: that would
+# hide data/manifest.json, data/dataset_spec.json, e0_results.json, e1_results.json and the
+# project documentation, which are all tracked on purpose.
+patram_pages*.zip
+/outputs/
+/renders/
+/pages/
+results.jsonl
+failures.jsonl
+run_manifest.json
